@@ -263,6 +263,7 @@ Good to know:
 - Debug builds are signed with a key that Android Studio creates on your computer. An APK built anywhere else, including the one in Releases, can't update yours in place. Uninstall first.
 - `adb install` doesn't count as installing from a file, so Android doesn't block the Accessibility switch and the setup screen skips the restricted-settings steps. To see them, copy the APK to the phone and open it there.
 - The app has no third-party libraries. It only uses what's built into Android.
+- `./gradlew assembleRelease` signs the APK only if there's a `keystore.properties` file in the project folder, with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Git ignores that file, and the key itself is kept outside the repository. Without it, the release APK comes out unsigned.
 
 ## How it works
 
