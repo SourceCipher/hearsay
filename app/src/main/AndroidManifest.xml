@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Needed to record. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Needed to know when a call starts and ends. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Optional: puts the caller's name and number in the file name. -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- Optional: shows "Recording call" while a call is being recorded. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Recommended: lets setup ask Android not to stop the app in the background. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- There is deliberately no INTERNET permission: the app cannot send anything anywhere. -->
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <!-- Android only lets accessibility services use the microphone during a phone call.
+             This service reads nothing on screen and controls nothing; it only records calls. -->
+        <service
+            android:name=".RecorderService"
+            android:exported="true"
+            android:label="@string/service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_config" />
+        </service>
+    </application>
+</manifest>

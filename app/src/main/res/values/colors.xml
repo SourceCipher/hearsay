@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app is drawn as a 90s answering machine: putty-grey plastic, raised keys, a green
+     LCD, a red recording light and a paper card listing the recordings.
+     Dark colours (a graphite machine) are in values-night. -->
+<resources>
+    <!-- Launcher icon -->
+    <color name="icon_background">#1F2937</color>
+    <color name="record_red">#EF4444</color>
+
+    <!-- Plastic and print -->
+    <color name="c_background">#D5D0C4</color>
+    <color name="c_group">#E1DCD1</color>
+    <color name="c_player">#DAD5C9</color>
+    <color name="c_on_surface">#2A2925</color>
+    <color name="c_on_surface_variant">#55524A</color>
+    <color name="c_outline">#8E8778</color>
+    <color name="c_outline_variant">#BDB7AA</color>
+    <color name="c_primary">#3A3833</color>
+    <color name="c_on_primary">#F4F1EA</color>
+    <color name="c_primary_container">#ECE8DF</color>
+    <color name="c_on_primary_container">#2A2925</color>
+    <color name="c_ok">#2E6B34</color>
+
+    <!-- Keys: the face, the darker edge that makes them look raised, and the shadow under them -->
+    <color name="c_key">#ECE8DF</color>
+    <color name="c_key_edge">#A8A295</color>
+    <color name="c_key_shadow">#26000000</color>
+    <color name="c_key_pressed">#E2DED4</color>
+    <color name="c_danger">#A3241B</color>
+    <color name="c_play">#E8792B</color>
+    <color name="c_play_edge">#A9521A</color>
+    <color name="c_on_play">#2A1406</color>
+    <color name="c_slot">#3A3833</color>
+    <color name="c_grille">#3A3833</color>
+
+    <!-- The paper card under a clear plastic window -->
+    <color name="c_window">#C6C0B3</color>
+    <color name="c_card">#FBFAF4</color>
+    <color name="c_card_line">#ECE8DE</color>
+    <color name="c_card_rule">#D9473A</color>
+    <color name="c_row_playing">#2A2925</color>
+    <color name="c_on_row_playing">#FBFAF4</color>
+    <color name="c_on_row_playing_variant">#D5D0C4</color>
+
+    <!-- The LCD -->
+    <color name="c_bezel">#2F2E2A</color>
+    <color name="c_lcd">#AEBA97</color>
+    <color name="c_lcd_ink">#1D2A19</color>
+    <color name="c_lcd_dim">#3C4A36</color>
+    <color name="c_lcd_ghost">#A0AC88</color>
+    <color name="c_lcd_unlit">#A5B18E</color>
+    <color name="c_wave_unplayed">#6F7C5A</color>
+
+    <!-- Lights: red means "recording is on", green means "boost is on". -->
+    <color name="c_record">#E5321E</color>
+    <color name="c_record_glow">#73E5321E</color>
+    <color name="c_record_off">#7C3A30</color>
+    <color name="c_led_ring">#8E8778</color>
+    <color name="c_boost_on">#3FA34D</color>
+    <color name="c_boost_glow">#663FA34D</color>
+    <color name="c_boost_off">#5E6B5F</color>
+</resources>

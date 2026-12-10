@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon at the top of a setup step. Becomes a tick when the step is done. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="56dp"
+    android:layout_height="56dp"
+    android:background="@drawable/bg_badge"
+    android:importantForAccessibility="noHideDescendants">
+
+    <ImageView
+        android:id="@+id/badge_icon"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:tint="@color/c_on_primary_container" />
+</FrameLayout>

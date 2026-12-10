@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The little light on the Boost key. Draw it in a 14dp view. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="14dp" android:height="14dp" android:gravity="center">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="7dp" android:startColor="@color/c_boost_glow" android:centerColor="@color/c_boost_glow" android:endColor="#00000000" />
+        </shape>
+    </item>
+    <item android:width="7dp" android:height="7dp" android:gravity="center">
+        <shape android:shape="oval"><solid android:color="@color/c_boost_on" /></shape>
+    </item>
+</layer-list>

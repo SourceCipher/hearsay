@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One recording on the card. The one in the player is printed in reverse. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="20dp" android:right="20dp"><color android:color="@color/c_window" /></item>
+    <item android:left="26dp" android:right="26dp">
+        <selector>
+            <item android:state_activated="true"><color android:color="@color/c_row_playing" /></item>
+            <item><color android:color="@color/c_card" /></item>
+        </selector>
+    </item>
+    <item android:left="40dp" android:right="40dp" android:height="1dp" android:gravity="bottom|fill_horizontal">
+        <color android:color="@color/c_card_line" />
+    </item>
+    <item android:left="26dp" android:right="26dp">
+        <ripple android:color="?android:attr/colorControlHighlight">
+            <item android:id="@android:id/mask"><color android:color="#FFFFFFFF" /></item>
+        </ripple>
+    </item>
+</layer-list>

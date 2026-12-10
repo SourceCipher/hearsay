@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A raised key: the face sits on a darker edge, with a thin shadow under it.
+     Pressed (or latched down, like Boost while it's on) the face drops 2dp onto the edge. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?android:attr/colorControlHighlight">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <layer-list>
+                    <item android:bottom="4dp">
+                        <shape><corners android:radius="10dp" /><solid android:color="@color/c_key_pressed" /></shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:state_pressed="true">
+                <layer-list>
+                    <item android:top="4dp"><shape><corners android:radius="11dp" /><solid android:color="@color/c_key_shadow" /></shape></item>
+                    <item android:top="2dp" android:bottom="1dp"><shape><corners android:radius="10dp" /><solid android:color="@color/c_play_edge" /></shape></item>
+                    <item android:top="2dp" android:bottom="2dp"><shape><corners android:radius="10dp" /><solid android:color="@color/c_play" /></shape></item>
+                </layer-list>
+            </item>
+            <item android:state_activated="true">
+                <layer-list>
+                    <item android:top="4dp"><shape><corners android:radius="11dp" /><solid android:color="@color/c_key_shadow" /></shape></item>
+                    <item android:top="2dp" android:bottom="1dp"><shape><corners android:radius="10dp" /><solid android:color="@color/c_play_edge" /></shape></item>
+                    <item android:top="2dp" android:bottom="2dp"><shape><corners android:radius="10dp" /><solid android:color="@color/c_play" /></shape></item>
+                </layer-list>
+            </item>
+            <item>
+                <layer-list>
+                    <item android:top="4dp"><shape><corners android:radius="11dp" /><solid android:color="@color/c_key_shadow" /></shape></item>
+                    <item android:top="2dp" android:bottom="1dp"><shape><corners android:radius="10dp" /><solid android:color="@color/c_play_edge" /></shape></item>
+                    <item android:bottom="4dp"><shape><corners android:radius="10dp" /><solid android:color="@color/c_play" /></shape></item>
+                </layer-list>
+            </item>
+        </selector>
+    </item>
+    <item android:id="@android:id/mask" android:bottom="2dp">
+        <shape><corners android:radius="10dp" /><solid android:color="#FFFFFFFF" /></shape>
+    </item>
+</ripple>

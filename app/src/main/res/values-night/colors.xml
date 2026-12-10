@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same machine in graphite plastic, with a dimmer LCD. -->
+<resources>
+    <color name="c_background">#262522</color>
+    <color name="c_group">#302E2A</color>
+    <color name="c_player">#2E2D29</color>
+    <color name="c_on_surface">#ECE8DF</color>
+    <color name="c_on_surface_variant">#ADA899</color>
+    <color name="c_outline">#77736A</color>
+    <color name="c_outline_variant">#45423C</color>
+    <color name="c_primary">#D5D0C4</color>
+    <color name="c_on_primary">#262522</color>
+    <color name="c_primary_container">#3B3934</color>
+    <color name="c_on_primary_container">#ECE8DF</color>
+    <color name="c_ok">#79C47F</color>
+
+    <color name="c_key">#3B3934</color>
+    <color name="c_key_edge">#161513</color>
+    <color name="c_key_shadow">#59000000</color>
+    <color name="c_key_pressed">#35332F</color>
+    <color name="c_danger">#FF8F80</color>
+    <color name="c_play">#E8792B</color>
+    <color name="c_play_edge">#8F4515</color>
+    <color name="c_on_play">#2A1406</color>
+    <color name="c_slot">#151412</color>
+    <color name="c_grille">#151412</color>
+
+    <color name="c_window">#1B1A18</color>
+    <color name="c_card">#33312C</color>
+    <color name="c_card_line">#3D3B35</color>
+    <color name="c_card_rule">#C9483C</color>
+    <color name="c_row_playing">#E2DDD2</color>
+    <color name="c_on_row_playing">#262522</color>
+    <color name="c_on_row_playing_variant">#4A4740</color>
+
+    <color name="c_bezel">#151412</color>
+    <color name="c_lcd">#94A27D</color>
+    <color name="c_lcd_ink">#141C11</color>
+    <color name="c_lcd_dim">#2C3826</color>
+    <color name="c_lcd_ghost">#8A9773</color>
+    <color name="c_lcd_unlit">#8C9976</color>
+    <color name="c_wave_unplayed">#5C684A</color>
+
+    <color name="c_record">#FF4A33</color>
+    <color name="c_record_glow">#80FF4A33</color>
+    <color name="c_record_off">#6B2F27</color>
+    <color name="c_led_ring">#0E0E0C</color>
+    <color name="c_boost_on">#4CC25C</color>
+    <color name="c_boost_glow">#664CC25C</color>
+    <color name="c_boost_off">#3A4A3C</color>
+</resources>

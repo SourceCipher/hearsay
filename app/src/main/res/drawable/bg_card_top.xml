@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top of the recordings card, with the red rule under its heading. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="20dp" android:right="20dp">
+        <shape>
+            <corners android:topLeftRadius="12dp" android:topRightRadius="12dp" />
+            <solid android:color="@color/c_window" />
+        </shape>
+    </item>
+    <item android:left="20dp" android:right="20dp" android:height="7dp" android:gravity="top|fill_horizontal">
+        <shape>
+            <corners android:topLeftRadius="12dp" android:topRightRadius="12dp" />
+            <gradient android:angle="270" android:startColor="#2E000000" android:endColor="#00000000" />
+        </shape>
+    </item>
+    <item android:left="26dp" android:right="26dp" android:top="6dp">
+        <shape>
+            <corners android:topLeftRadius="7dp" android:topRightRadius="7dp" />
+            <solid android:color="@color/c_card" />
+        </shape>
+    </item>
+    <item android:left="26dp" android:right="26dp" android:height="2dp" android:gravity="bottom|fill_horizontal">
+        <color android:color="@color/c_card_rule" />
+    </item>
+</layer-list>

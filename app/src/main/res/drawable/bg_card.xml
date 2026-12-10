@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The middle of the recordings card: a paper card (26dp from the screen edge) in a
+     recess in the plastic (20dp from the edge). The header, rows and footer each draw
+     their own slice, so it reads as one card. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="20dp" android:right="20dp"><color android:color="@color/c_window" /></item>
+    <item android:left="26dp" android:right="26dp"><color android:color="@color/c_card" /></item>
+</layer-list>

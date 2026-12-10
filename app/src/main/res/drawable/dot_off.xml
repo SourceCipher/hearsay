@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A recording light: a 12dp LED in a ring. Draw it in a 24dp view. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="16dp" android:height="16dp" android:gravity="center">
+        <shape android:shape="oval"><solid android:color="@color/c_led_ring" /></shape>
+    </item>
+    <item android:width="12dp" android:height="12dp" android:gravity="center">
+        <shape android:shape="oval"><solid android:color="@color/c_record_off" /></shape>
+    </item>
+    <item android:width="4dp" android:height="4dp" android:gravity="center" android:right="3dp" android:bottom="3dp">
+        <shape android:shape="oval"><solid android:color="#59FFFFFF" /></shape>
+    </item>
+</layer-list>

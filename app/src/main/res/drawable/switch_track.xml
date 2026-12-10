@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The slot of a slide switch, 72x32dp. The 2dp padding keeps the 34dp knob box inside it:
+     2 x 34 + 2 + 2 = 72. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="72dp" android:height="32dp" />
+            <padding android:left="2dp" android:right="2dp" />
+            <corners android:radius="7dp" />
+            <solid android:color="@color/c_slot" />
+        </shape>
+    </item>
+    <item android:height="6dp" android:gravity="top|fill_horizontal">
+        <shape>
+            <corners android:topLeftRadius="7dp" android:topRightRadius="7dp" />
+            <gradient android:angle="270" android:startColor="#80000000" android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>
