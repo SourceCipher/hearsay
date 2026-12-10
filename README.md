@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/main.png" width="300" alt="The main screen, drawn as an answering machine: a green display showing 05 recordings, the red recording light and its switch, Audio source and Setup keys, and the recordings on a paper card grouped by day">
+  <img src="docs/screenshots/main.png" width="300" alt="The main screen, drawn as an answering machine: a moon key for dark mode, a green display showing 06 recordings, the red recording light and its switch, Audio source and Setup keys, and the recordings on a paper card grouped by day">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/main-dark.png" width="300" alt="The same screen in dark mode, with the player open: its display shows the call, a level meter and the time, above Play, skip, Speed, Boost, Share, Erase and Stop keys">
+  <img src="docs/screenshots/main-dark.png" width="300" alt="The same screen in dark mode, with the player open and the top folded away so the recordings fit above it. The player's display shows the call, a level meter and the time, above Play, skip, Speed, Boost, Share, Erase and Stop keys">
 </p>
 
 ## What it does
