@@ -259,7 +259,8 @@
             style="@style/Key.Stacked"
             android:layout_width="0dp"
             android:layout_height="54dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:clipChildren="false">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -268,6 +269,7 @@
                 android:importantForAccessibility="noHideDescendants"
                 android:orientation="horizontal">
 
+                <!-- Pulled left so its glow doesn't push the word off centre. -->
                 <View
                     android:id="@+id/player_boost_led"
                     android:layout_width="14dp"

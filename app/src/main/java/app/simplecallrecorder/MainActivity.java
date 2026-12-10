@@ -2,6 +2,7 @@ package app.simplecallrecorder;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.UiModeManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.database.ContentObserver;
@@ -20,8 +21,11 @@ import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.AbsListView;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.Switch;
@@ -41,10 +45,23 @@ import java.util.Locale;
  */
 public class MainActivity extends Activity implements Player.Listener {
 
+    /** Least room for the list, for the face to stay fixed: a day heading and three rows. */
+    private static final int MIN_LIST_DP = 190;
+    /** Gap between the grille at the bottom and the navigation bar. */
+    private static final int BOTTOM_GAP_DP = 16;
+
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final RecordingAdapter adapter = new RecordingAdapter();
 
+    private View root;
+    private ViewGroup column;
+    private View face;
+    private View machine;
+    private View footer;
+    private View cardBody;
     private ListView list;
+    private boolean faceFixed = true;
+    private boolean folded;
     private View playerPanel;
     private Player player;
     private int bottomInset;
@@ -86,17 +103,22 @@ public class MainActivity extends Activity implements Player.Listener {
         getWindow().setDecorFitsSystemWindows(false);
         setContentView(R.layout.activity_main);
 
+        root = findViewById(R.id.root);
+        column = findViewById(R.id.column);
+        face = findViewById(R.id.face);
+        machine = findViewById(R.id.machine);
+        footer = findViewById(R.id.footer);
+        cardBody = findViewById(R.id.card_body);
         list = findViewById(R.id.list);
         playerPanel = findViewById(R.id.player);
         player = new Player(this, playerPanel, this);
-
-        View header = getLayoutInflater().inflate(R.layout.header, list, false);
-        list.addHeaderView(header, null, false);
-        list.addFooterView(getLayoutInflater().inflate(R.layout.footer, list, false), null, false);
         list.setAdapter(adapter);
 
+        // Decided before each frame is drawn, so a switch never shows half done.
+        root.getViewTreeObserver().addOnPreDrawListener(() -> !fitFace());
+
         // Draw behind the status and navigation bars, keeping text and buttons clear of them.
-        findViewById(R.id.root).setOnApplyWindowInsetsListener((v, insets) -> {
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
             Insets bars = insets.getInsets(
                     WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
             v.setPadding(bars.left, bars.top, bars.right, 0);
@@ -108,44 +130,58 @@ public class MainActivity extends Activity implements Player.Listener {
             return WindowInsets.CONSUMED;
         });
         playerPanel.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            if (b - t != ob - ot) updateListPadding();
+            if (b - t == ob - ot) return;
+            updateListPadding();
+            list.post(this::revealPlaying);
         });
 
         // The name, slanted like the badge on a 90s machine. Archivo has no italic axis.
-        TextView wordmark = header.findViewById(R.id.wordmark);
+        TextView wordmark = face.findViewById(R.id.wordmark);
         wordmark.getPaint().setTextSkewX(-0.18f);
 
-        lcd = header.findViewById(R.id.lcd);
-        lcdCount = header.findViewById(R.id.lcd_count);
-        lcdGhost = header.findViewById(R.id.lcd_ghost);
-        lcdRecRow = header.findViewById(R.id.lcd_rec_row);
-        lcdRecDot = header.findViewById(R.id.lcd_rec_dot);
-        lcdRec = header.findViewById(R.id.lcd_rec);
-        lcdLabel = header.findViewById(R.id.lcd_label);
-        lcdLast = header.findViewById(R.id.lcd_last);
-        lcdLastWhen = header.findViewById(R.id.lcd_last_when);
+        // Theme key: shows the theme it switches to, the moon while light and the sun while dark.
+        View themeKey = face.findViewById(R.id.theme_key);
+        boolean dark = getResources().getConfiguration().isNightModeActive();
+        ImageView themeIcon = face.findViewById(R.id.theme_icon);
+        themeIcon.setImageResource(dark ? R.drawable.ic_sun : R.drawable.ic_moon);
+        String switchTo = getString(dark ? R.string.theme_to_light : R.string.theme_to_dark);
+        themeKey.setContentDescription(switchTo);
+        themeKey.setTooltipText(switchTo);
+        // Android remembers the choice for the app, and restarts the screen in the new colours.
+        themeKey.setOnClickListener(v -> getSystemService(UiModeManager.class)
+                .setApplicationNightMode(dark ? UiModeManager.MODE_NIGHT_NO : UiModeManager.MODE_NIGHT_YES));
+
+        lcd = face.findViewById(R.id.lcd);
+        lcdCount = face.findViewById(R.id.lcd_count);
+        lcdGhost = face.findViewById(R.id.lcd_ghost);
+        lcdRecRow = face.findViewById(R.id.lcd_rec_row);
+        lcdRecDot = face.findViewById(R.id.lcd_rec_dot);
+        lcdRec = face.findViewById(R.id.lcd_rec);
+        lcdLabel = face.findViewById(R.id.lcd_label);
+        lcdLast = face.findViewById(R.id.lcd_last);
+        lcdLastWhen = face.findViewById(R.id.lcd_last_when);
 
         // Status and settings
-        statusDot = header.findViewById(R.id.status_dot);
-        statusTitle = header.findViewById(R.id.status_title);
-        statusDetail = header.findViewById(R.id.status_detail);
-        enabledSwitch = header.findViewById(R.id.switch_enabled);
-        setupButton = header.findViewById(R.id.btn_setup);
-        setupIcon = header.findViewById(R.id.setup_icon);
-        setupValue = header.findViewById(R.id.setup_value);
-        sourceValue = header.findViewById(R.id.source_value);
-        emptyView = header.findViewById(R.id.empty);
-        cardHint = header.findViewById(R.id.card_hint);
+        statusDot = face.findViewById(R.id.status_dot);
+        statusTitle = face.findViewById(R.id.status_title);
+        statusDetail = face.findViewById(R.id.status_detail);
+        enabledSwitch = face.findViewById(R.id.switch_enabled);
+        setupButton = face.findViewById(R.id.btn_setup);
+        setupIcon = face.findViewById(R.id.setup_icon);
+        setupValue = face.findViewById(R.id.setup_value);
+        sourceValue = face.findViewById(R.id.source_value);
+        emptyView = face.findViewById(R.id.empty);
+        cardHint = face.findViewById(R.id.card_hint);
 
         enabledSwitch.setChecked(Prefs.isEnabled(this));
         enabledSwitch.setOnCheckedChangeListener((button, checked) -> {
             Prefs.setEnabled(this, checked);
             updateStatus();
         });
-        header.findViewById(R.id.row_status).setOnClickListener(v -> enabledSwitch.toggle());
-        header.findViewById(R.id.row_source).setOnClickListener(v -> chooseSource());
+        face.findViewById(R.id.row_status).setOnClickListener(v -> enabledSwitch.toggle());
+        face.findViewById(R.id.row_source).setOnClickListener(v -> chooseSource());
         setupButton.setOnClickListener(v -> openSetup());
-        header.findViewById(R.id.row_setup).setOnClickListener(v -> openSetup());
+        face.findViewById(R.id.row_setup).setOnClickListener(v -> openSetup());
         showSource();
 
         // Recordings
@@ -203,6 +239,7 @@ public class MainActivity extends Activity implements Player.Listener {
     @Override
     public void onPlayerChanged() {
         adapter.notifyDataSetChanged();
+        fold(faceFixed && player.isOpen());
         updateListPadding();
     }
 
@@ -218,9 +255,107 @@ public class MainActivity extends Activity implements Player.Listener {
 
     /** Leaves room at the bottom of the list for the navigation bar and the player. */
     private void updateListPadding() {
-        int bottom = bottomInset + dp(16);
-        if (player.isOpen()) bottom += playerPanel.getHeight() + dp(10);
+        int gap = bottomInset + dp(BOTTOM_GAP_DP);
+        int bottom;
+        if (faceFixed) {
+            column.setPadding(0, 0, 0, gap);
+            // The card ends above the grille, so only the part of the player that reaches
+            // above that covers the list. Both are measured up from the bottom of the screen.
+            int playerTop = bottomInset + dp(10) + playerPanel.getHeight();
+            int listBottom = gap + footer.getHeight();
+            bottom = player.isOpen() ? Math.max(0, playerTop + dp(10) - listBottom) : 0;
+        } else {
+            column.setPadding(0, 0, 0, 0);
+            bottom = gap;
+            if (player.isOpen()) bottom += playerPanel.getHeight() + dp(10);
+        }
         list.setPadding(0, 0, 0, bottom);
+    }
+
+    /**
+     * Keeps the face of the machine fixed above the card, with the recordings scrolling
+     * inside it, when the screen leaves room for a few of them. Otherwise (landscape, very
+     * large text) the face and the footer go into the list and the whole page scrolls.
+     *
+     * @return whether it switched, so the frame about to be drawn is out of date
+     */
+    private boolean fitFace() {
+        if (root.getHeight() == 0) return false;
+        int room = root.getHeight() - root.getPaddingTop() - bottomInset - dp(BOTTOM_GAP_DP)
+                - face.getHeight() - footer.getHeight();
+        boolean fixed = room >= dp(MIN_LIST_DP);
+        if (fixed == faceFixed) return false;
+
+        faceFixed = fixed;
+        if (fixed) {
+            list.removeHeaderView(face);
+            list.removeFooterView(footer);
+            // The list lets go of its header and footer views only when it's reset.
+            list.setAdapter(adapter);
+            column.addView(face, 0, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            column.addView(footer, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else {
+            column.removeView(face);
+            column.removeView(footer);
+            // The list expects its own kind of layout params on these, before it lays them out.
+            face.setLayoutParams(new AbsListView.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            footer.setLayoutParams(new AbsListView.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            list.addHeaderView(face, null, false);
+            list.addFooterView(footer, null, false);
+            if (folded) {
+                folded = false;
+                machine.setVisibility(View.VISIBLE);
+            }
+        }
+        // Fixed, the card's middle is drawn behind the list; otherwise each row draws its slice.
+        cardBody.setBackgroundResource(fixed ? R.drawable.bg_card : 0);
+        updateListPadding();
+        return true;
+    }
+
+    /**
+     * With the face fixed, the player would leave little or none of the card in view, so
+     * while it's open the face folds away and the card slides up to the top. The player has
+     * an LCD of its own.
+     */
+    private void fold(boolean fold) {
+        if (fold == folded) return;
+        folded = fold;
+        // A view that is gone keeps the size of its last layout, so this works both ways.
+        int shift = machine.getHeight();
+        machine.setVisibility(fold ? View.GONE : View.VISIBLE);
+        // Start from where the card was, and slide it into its new place.
+        column.setTranslationY(fold ? shift : -shift);
+        column.animate().translationY(0f).setDuration(fold ? 220 : 160)
+                .setInterpolator(new DecelerateInterpolator()).start();
+    }
+
+    /** Scrolls the list so the recording in the player isn't hidden behind it. */
+    private void revealPlaying() {
+        if (!player.isOpen()) return;
+        if (list.isLayoutRequested()) {
+            list.post(this::revealPlaying);
+            return;
+        }
+        Uri playing = player.currentUri();
+        int first = list.getFirstVisiblePosition();
+        for (int i = 0; i < list.getChildCount(); i++) {
+            Object row = list.getItemAtPosition(first + i);
+            if (row instanceof Recordings.Item && ((Recordings.Item) row).uri.equals(playing)) {
+                View child = list.getChildAt(i);
+                int visibleBottom = list.getHeight() - list.getPaddingBottom();
+                int hidden = child.getBottom() - visibleBottom;
+                // Not when the player leaves too little room to show it (landscape).
+                if (hidden > 0 && child.getHeight() <= visibleBottom) {
+                    list.smoothScrollBy(hidden, 250);
+                }
+                return;
+            }
+        }
     }
 
     // ---------------------------------------------------------------- status and setup

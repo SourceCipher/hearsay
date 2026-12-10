@@ -117,13 +117,14 @@ That's it. The main screen now says **Recording every call** with the red light 
 
 The app looks like an answering machine. The display at the top shows how many recordings there are and who the newest one is with.
 
-- **The list.** Recordings are grouped by day. Each one shows its number (the oldest is 01), the time, who the call was with, an arrow for incoming (↙) or outgoing (↗), and how long it lasted.
-- **Playing.** Tap a recording to play it in the player at the bottom of the screen; tap it again to pause. The player's display shows the call and a level meter: tap or drag along it to jump to any point. The taller columns are where people were talking. The **10** keys skip back or forward 10 seconds, and **Speed** changes it to 1.5× or 2×.
+- **The list.** Recordings are grouped by day. Each one shows its number (the oldest is 01), the time, who the call was with, an arrow for incoming (↙) or outgoing (↗), and how long it lasted. The list scrolls inside its card, and the top of the screen stays put. On a short screen, such as a phone on its side, the whole screen scrolls instead.
+- **Playing.** Tap a recording to play it in the player at the bottom of the screen; tap it again to pause. The player's display shows the call and a level meter: tap or drag along it to jump to any point. The taller columns are where people were talking. The **10** keys skip back or forward 10 seconds, and **Speed** changes it to 1.5× or 2×. While the player is open, the top of the screen folds away so more of the list fits above it.
 - **Boosting the quieter voice.** The **Boost** key raises the quieter voice to match the louder one. It stays down with its green light on while it's on, which it is unless you switch it off. Switching it off plays the original. See [How the voice boost works](#how-the-voice-boost-works).
 - **Sharing and erasing.** Use **Share** and **Erase** in the player, or long-press a recording to share it, open it in another app, or erase it.
-- **Closing the player.** **Stop** stops playback and puts the player away.
+- **Closing the player.** **Stop** stops playback, puts the player away and brings back the top of the screen.
 - **Pausing recording.** Slide the switch next to **Recording every call** off. The red light goes out, and calls aren't recorded until you switch it back on.
 - **Checking setup.** The **Setup** key says **All set** when everything is in place. Tap it to see the summary, and tap any step there to fix it.
+- **Dark or light.** The key at the top right switches between light and dark. It shows a moon while the app is light and a sun while it's dark. Until you press it, the app follows your phone's dark theme setting.
 
 ## Where are my recordings?
 

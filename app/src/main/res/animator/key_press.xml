@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Moves a key's label and icon down with its face when it's pressed or latched down
+     (see bg_key). Scrolling moves what the key draws but not its background, so the edge
+     and shadow stay put. Instant, like the face. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <objectAnimator android:duration="0" android:propertyName="scrollY"
+            android:valueTo="-2dp" android:valueType="intType" />
+    </item>
+    <item android:state_activated="true">
+        <objectAnimator android:duration="0" android:propertyName="scrollY"
+            android:valueTo="-2dp" android:valueType="intType" />
+    </item>
+    <item>
+        <objectAnimator android:duration="0" android:propertyName="scrollY"
+            android:valueTo="0" android:valueType="intType" />
+    </item>
+</selector>

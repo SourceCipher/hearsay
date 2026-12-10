@@ -163,6 +163,9 @@
         <item name="android:gravity">center</item>
         <item name="android:orientation">horizontal</item>
         <item name="android:paddingBottom">4dp</item>
+        <item name="android:stateListAnimator">@animator/key_press</item>
+        <!-- So nothing is cut off at the bottom while it's moved down. -->
+        <item name="android:clipToPadding">false</item>
     </style>
     <style name="Key.Play">
         <item name="android:background">@drawable/bg_key_play</item>
@@ -185,7 +188,7 @@
         <item name="android:paddingStart">18dp</item>
         <item name="android:paddingEnd">18dp</item>
         <item name="android:paddingBottom">4dp</item>
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:stateListAnimator">@animator/key_press</item>
         <item name="android:elevation">0dp</item>
     </style>
     <style name="Button.Filled" parent="android:Widget.DeviceDefault.Button">
@@ -200,7 +203,7 @@
         <item name="android:paddingStart">26dp</item>
         <item name="android:paddingEnd">26dp</item>
         <item name="android:paddingBottom">4dp</item>
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:stateListAnimator">@animator/key_press</item>
         <item name="android:elevation">0dp</item>
     </style>
     <style name="Button.Text" parent="android:Widget.DeviceDefault.Button.Borderless">

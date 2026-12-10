@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Everything above the list of recordings: the face of the machine (name, LCD, recording
-     light and switch, two keys) and the top of the recordings card. -->
+<!-- Everything above the list of recordings: the face of the machine (name and dark theme key,
+     LCD, recording light and switch, two keys) and the top of the recordings card. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <!-- Folds away while the player is open, when the face is fixed above the card. -->
     <LinearLayout
+        android:id="@+id/machine"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipChildren="false"
@@ -19,28 +21,54 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:baselineAligned="true"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/wordmark"
-                style="@style/Text.Wordmark"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:accessibilityHeading="true"
-                android:paddingEnd="6dp"
-                android:text="@string/app_name" />
-
-            <Space
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <TextView
-                style="@style/Text.Printed"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/tagline" />
+                android:layout_weight="1"
+                android:baselineAligned="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/wordmark"
+                    style="@style/Text.Wordmark"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:paddingEnd="6dp"
+                    android:text="@string/app_name" />
+
+                <!-- One line: fits a 360dp wide phone, and is cut short with … on anything
+                     narrower (or with larger text). Two lines would be cut off at the bottom. -->
+                <TextView
+                    style="@style/Text.Printed"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:text="@string/tagline" />
+            </LinearLayout>
+
+            <!-- Switches between light and dark. Shows the one it switches to (see MainActivity). -->
+            <LinearLayout
+                android:id="@+id/theme_key"
+                style="@style/Key"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp">
+
+                <ImageView
+                    android:id="@+id/theme_icon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_moon"
+                    android:tint="@color/c_on_surface_variant" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- The LCD: how many recordings, and the newest one. Read out as one sentence. -->
@@ -219,6 +247,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/bg_key"
+                android:stateListAnimator="@animator/key_press"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
@@ -257,6 +286,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/bg_key"
+                android:stateListAnimator="@animator/key_press"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"

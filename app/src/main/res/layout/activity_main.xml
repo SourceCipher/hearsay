@@ -1,18 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The face of the machine stays put and the recordings scroll inside their card. On a
+     screen too short for that (landscape, very large text) MainActivity moves the face and
+     the footer into the list, and the whole page scrolls instead. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <ListView
-        android:id="@+id/list"
+    <LinearLayout
+        android:id="@+id/column"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:divider="@null"
-        android:dividerHeight="0dp"
-        android:listSelector="@android:color/transparent"
-        android:scrollbarStyle="outsideOverlay" />
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/face"
+            layout="@layout/header" />
+
+        <!-- The middle of the recordings card; the list scrolls within it. -->
+        <FrameLayout
+            android:id="@+id/card_body"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_card">
+
+            <ListView
+                android:id="@+id/list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:divider="@null"
+                android:dividerHeight="0dp"
+                android:listSelector="@android:color/transparent"
+                android:scrollbarStyle="outsideOverlay" />
+        </FrameLayout>
+
+        <include
+            android:id="@+id/footer"
+            layout="@layout/footer" />
+    </LinearLayout>
 
     <include layout="@layout/player" />
 </FrameLayout>

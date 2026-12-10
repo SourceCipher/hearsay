@@ -6,6 +6,8 @@
 
     <!-- The top of the machine -->
     <string name="tagline">Automatic call recorder</string>
+    <string name="theme_to_dark">Switch to dark theme</string>
+    <string name="theme_to_light">Switch to light theme</string>
     <string name="lcd_rec">Rec</string>
     <string name="lcd_off">Off</string>
     <string name="lcd_not_ready">Not ready</string>
